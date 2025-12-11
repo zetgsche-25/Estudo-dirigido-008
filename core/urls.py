@@ -1,11 +1,12 @@
-
 from django.urls import path
 from .views import (
     UnidadeListCreate,
     SalaListCreate,
     StatusListCreate,
     BemListCreate,
-    BemDetail
+    BemDetail,
+    CategoriaList,
+    CategoriaDetail,
 )
 
 urlpatterns = [
@@ -14,4 +15,8 @@ urlpatterns = [
     path("status/", StatusListCreate.as_view()),
     path("bens/", BemListCreate.as_view()),
     path("bens/<int:pk>/", BemDetail.as_view()),
+
+    # Rotas de categorias
+    path("categorias/", CategoriaList.as_view(), name="categoria-list"),
+    path("categorias/<int:pk>/", CategoriaDetail.as_view(), name="categoria-detail"),
 ]
