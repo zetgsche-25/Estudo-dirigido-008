@@ -1,74 +1,101 @@
-# 🧩 Estudo Dirigido 08 – API Django REST
+patri-tech/
+│── core/
+│   ├── models.py
+│   ├── views.py
+│   ├── serializers.py
+│   ├── urls.py
+│   ├── admin.py
+│   └── migrations/
+│
+│── projeto/
+│   ├── settings.py
+│   └── urls.py
+│
+│── db.sqlite3
+│── README.md
+│── manage.py
 
-Este projeto foi desenvolvido como atividade do **Estudo Dirigido 08**, utilizando **Python + Django REST Framework** para criar uma API de inventário de bens com CRUD, painel administrativo e documentação Swagger.
+🗄️ Modelos Implementados
+✅ Unidade
 
----
+Campos: id, nome, endereco
 
-## 🚀 Tecnologias Utilizadas
+✅ Sala
 
-- Python 3.12+
-- Django 5.x
-- Django REST Framework (DRF)
-- DRF Spectacular (Swagger)
-- SQLite3 (banco de dados)
+Campos: id, nome, unidade (FK)
 
----
+✅ Status
 
-## 📁 Estrutura do Projeto
+Campos: id, nome, descricao
 
+✅ Categoria
 
-A aplicação principal está no diretório `core`, contendo os modelos, views, serializers, URLs e configuração do Admin.
+Campos: id, nome
 
----
+✅ Bem
 
-## 🗄️ Modelos Implementados
+Campos:
+id, nome, tombo (único), unidade (FK), sala (FK), status (FK), categoria (FK), timestamps
 
-### ✅ Unidade  
-Contém:  
-- id  
-- nome  
-- endereço (campo opcional)
+🔗 Endpoints da API
+📌 Unidades
+Método	Rota	Descrição
+GET	/api/unidades/	Lista unidades
+POST	/api/unidades/	Cria unidade
+📌 Salas
+Método	Rota	Descrição
+GET	/api/salas/	Lista salas
+POST	/api/salas/	Cria sala
+📌 Status
+Método	Rota	Descrição
+GET	/api/status/	Lista status
+POST	/api/status/	Cria status
+📌 Categorias
+Método	Rota
+GET	/api/categorias/
+POST	/api/categorias/
+GET	/api/categorias/{id}/
+PUT/PATCH	/api/categorias/{id}/
+DELETE	/api/categorias/{id}/
+📌 Bens
+Método	Rota
+GET	/api/bens/
+POST	/api/bens/
+GET	/api/bens/{id}/
+PUT/PATCH	/api/bens/{id}/
+DELETE	/api/bens/{id}/
+🧾 Documentação Swagger
 
-### ✅ Sala  
-Contém:  
-- id  
-- nome  
-- unidade (FK para Unidade)
+Acesse em:
 
-### ✅ Status  
-Contém:  
-- id  
-- nome  
-- descrição
+👉 http://127.0.0.1:8000/docs/
 
-### ✅ Bem  
-Contém:  
-- id  
-- nome  
-- tombo (código único)
-- unidade (FK)
-- sala (FK)
-- status (FK)
-- timestamps
+JSON da documentação:
 
----
+👉 http://127.0.0.1:8000/schema/
 
-## 🔗 Endpoints da API
+🔧 Como Rodar o Projeto
+1️⃣ Criar e ativar o ambiente virtual
+python -m venv venv
+source venv/Scripts/activate
 
-### Listagem / Criação
+2️⃣ Instalar dependências
+pip install -r requirements.txt
 
+3️⃣ Migrar banco de dados
+python manage.py migrate
 
-### Detalhes / Atualização / Exclusão
+4️⃣ Rodar servidor
+python manage.py runserver
 
----
+🔐 Acesso ao Admin
 
-## 🧾 Documentação Swagger
+👉 http://127.0.0.1:8000/admin
 
-A documentação automática da API está disponível em:
+Criar superusuário:
 
+python manage.py createsuperuser
 
----
+📌 Repositório Oficial
 
-## 🔧 Como Rodar o Projeto
-
-### 1️⃣ Ativar o ambiente virtual
+🔗 https://github.com/zetgsche-25/Estudo-dirigido-008
